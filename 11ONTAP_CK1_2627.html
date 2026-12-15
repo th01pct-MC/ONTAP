@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>Ôn tập Tin học 11 — Học kì I (2026–2027)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --primary-hover: #0058b0;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --secondary-container: #fff0e6;
+      --on-secondary-container: #8f3500;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --on-error: #ffffff;
+      --error-container: #fdebec;
+      --on-error-container: #9c000f;
+
+      /* Semantic */
+      --positive: #1c7430;
+      --on-positive: #ffffff;
+      --positive-container: #e6f5ea;
+      --on-positive-container: #135322;
+      --warning: #9a5b00;
+      --warning-container: #fff4e0;
+      --on-warning-container: #6e3f00;
+      --focus: #006bd6;
+      --focus-ring: 0 0 0 3px rgb(0 107 214 / 0.25);
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #1c7430;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-input: 0.75rem;
+      --rounded-md: 1rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --headline-tracking: -0.025em;
+      --figure-tracking: -0.02em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --border-input: 1px solid var(--outline);
+      --border-hairline: 1px solid var(--outline-variant);
+      --border-primary: 1px solid var(--primary);
+      --border-positive: 1px solid var(--positive);
+      --border-error: 1px solid var(--error);
+
+      /* Type scale (Focused Tool + legible Vietnamese sizing) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.8125rem;
+      --small-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    code, .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Centered Headline Stack (Showroom Treatment 1) */
+    .headline-stack {
+      text-align: center;
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0;
+      margin-bottom: var(--space-sm);
+    }
+    .headline-stack h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      max-width: 56ch;
+      margin: var(--space-md) auto 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--small-size);
+      font-weight: 500;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .chip-neutral {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .chip-positive {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .chip-warning {
+      background-color: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .chip-error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .chip-secondary {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    /* Borderless Rounded Tiles (Showroom Treatment 2) */
+    .tile {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tile-white {
+      background-color: var(--background);
+    }
+
+    /* Student Info Section */
+    .student-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-title-row h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+    }
+    .student-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--border-input);
+      border-radius: var(--rounded-input);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-input:focus {
+      outline: none;
+      border: var(--border-primary);
+      box-shadow: var(--focus-ring);
+    }
+    .field-textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--border-input);
+      border-radius: var(--rounded-input);
+      color: var(--on-surface);
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-textarea:focus {
+      outline: none;
+      border: var(--border-primary);
+      box-shadow: var(--focus-ring);
+    }
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--small-size);
+      color: var(--positive);
+      font-weight: 500;
+    }
+
+    /* Live Scoreboard Bento Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      text-align: center;
+      padding: var(--space-lg) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      justify-content: center;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-value .kpi-unit {
+      font-size: 0.55em;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .kpi-caption {
+      font-size: var(--small-size);
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Navigation & Filter Controls */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .nav-pills, .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .pill-btn:active {
+      transform: scale(0.98);
+    }
+    .pill-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Buttons (Showroom Pill Action) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 0;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .btn-danger-armed:hover {
+      background-color: var(--on-error-container);
+    }
+
+    /* Section Headers */
+    .part-section {
+      display: grid;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-xs);
+    }
+    .part-header-main {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .part-eyebrow {
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .part-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+    .part-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      display: grid;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .question-card.is-hidden {
+      display: none;
+    }
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .question-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .question-prompt {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.55;
+      max-width: 72ch;
+    }
+
+    /* MCQ Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--border-hairline);
+      border-radius: var(--rounded-md);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background-color: var(--primary-container);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .option-text {
+      flex: 1;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border: var(--border-positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background-color: var(--positive);
+      color: var(--on-positive);
+    }
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border: var(--border-error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Instant Feedback Box */
+    .feedback-box {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-md);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .feedback-box.is-hidden {
+      display: none;
+    }
+    .feedback-box.is-correct {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .feedback-box.is-wrong {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .feedback-box.is-info {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .feedback-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+    .feedback-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-explain {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* True/False Part II */
+    .tf-score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+    }
+    .tf-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tf-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+    }
+    .tf-dot.done-correct { background-color: var(--positive); }
+    .tf-dot.done-wrong { background-color: var(--error); }
+
+    .tf-items {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .tf-item {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+    }
+    .tf-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .tf-item-text {
+      flex: 1 1 320px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .tf-item-label-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tf-letter {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .tf-controls {
+      display: inline-flex;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+    .tf-btn {
+      min-width: 84px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-input);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tf-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .tf-btn.selected-correct {
+      background-color: var(--positive);
+      color: var(--on-positive);
+      border: var(--border-positive);
+    }
+    .tf-btn.selected-wrong {
+      background-color: var(--error);
+      color: var(--on-error);
+      border: var(--border-error);
+    }
+    .tf-btn.reveal-correct {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      border: var(--border-positive);
+    }
+
+    /* Essay Tables & Part III */
+    .db-tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .db-table-card {
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .db-table-title {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      border-bottom: var(--border-hairline);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--border-hairline);
+      color: var(--on-surface);
+    }
+    .data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .essay-part {
+      display: grid;
+      gap: var(--space-sm);
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .essay-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .rubric-box {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+    }
+    .rubric-box.is-hidden {
+      display: none;
+    }
+    .rubric-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .rubric-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-input);
+      background-color: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .rubric-check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .rubric-pts {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Final Summary Dashboard */
+    .submit-cta-tile {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .summary-section {
+      display: grid;
+      gap: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      animation: fadeSlideIn var(--dur-long) var(--ease-out);
+    }
+    .summary-section.is-hidden {
+      display: none;
+    }
+    .summary-header-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .score-hero-tile {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .score-big {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      color: var(--on-surface);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .student-summary-tile {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: center;
+    }
+    .student-info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--border-hairline);
+    }
+    .student-info-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .breakdown-card {
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .bar-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bar-fill-1 { height: 100%; background-color: var(--data-1); border-radius: var(--rounded); }
+    .bar-fill-2 { height: 100%; background-color: var(--data-2); border-radius: var(--rounded); }
+    .bar-fill-3 { height: 100%; background-color: var(--data-3); border-radius: var(--rounded); }
+
+    .summary-table-wrap {
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      border-bottom: var(--border-hairline);
+      white-space: nowrap;
+    }
+    .summary-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-hairline);
+      vertical-align: top;
+    }
+    .summary-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .num-col {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      padding: var(--space-xl) var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--small-size);
+    }
+
+    .inline-msg {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .tile, .question-card, .summary-section, .submit-cta-tile {
+        padding: var(--space-md);
+      }
+      .tf-controls {
+        width: 100%;
+      }
+      .tf-btn {
+        flex: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<script>
+// Standalone GitHub Pages compatibility. Uses only the current browser.
+(() => {
+  if (window.notebookAppApi) return;
+  const key = 'tin-hoc-hk1-2026-2027-grade-11:' + location.pathname.replace(/[^/]*$/, '');
+  window.notebookAppApi = {
+    async getAppState() { return JSON.parse(localStorage.getItem(key) || 'null'); },
+    async setAppState(state) { localStorage.setItem(key, JSON.stringify(state)); },
+    triggerFileDownload({content, contentType, filename}) {
+      const blob = new Blob([content], {type: (contentType || 'text/plain') + ';charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    },
+    notifyAppReady() {}
+  };
+})();
+</script>
+</head>
+<body>
+<nav aria-label="Điều hướng ôn tập" style="max-width:1080px;margin:16px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><a href="./index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#e8f1fd;color:#0058b0;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← Trang chủ / Chọn khối</a><span style="font:13px/1.4 system-ui,sans-serif;color:#6e6e73">Tiến độ lưu trên trình duyệt này nếu bộ nhớ được cho phép.</span></nav>
+  <div class="page-grid">
+    <!-- Prominent Header -->
+    <header class="headline-stack">
+      <div class="eyebrow">Tin học lớp 11 · Ôn tập Học kì I · Năm học 2026–2027</div>
+      <h1>Ôn tập Trắc nghiệm &amp; Tự luận Tin học 11</h1>
+      <p class="lede">
+        Hệ thống câu hỏi tương tác bám sát đề cương và cấu trúc đề minh họa Học kì I:
+        Hệ điều hành, Mạng &amp; An toàn số, Cơ sở dữ liệu quan hệ. Trả lời tức thì kèm giải thích chi tiết và chấm điểm theo thang điểm 10 chuẩn.
+      </p>
+      <div class="meta-pills">
+        <span class="chip">Phần I: 12 câu nhiều lựa chọn (3,0đ)</span>
+        <span class="chip">Phần II: 4 câu Đúng/Sai (4,0đ)</span>
+        <span class="chip">Phần III: 2 câu Tự luận (3,0đ)</span>
+        <span class="chip chip-secondary">Tổng điểm: 10,0</span>
+      </div>
+    </header>
+
+    <!-- Student Information Section -->
+    <section class="tile student-card" aria-labelledby="student-info-heading">
+      <div class="section-title-row">
+        <h2 id="student-info-heading">Thông tin học sinh</h2>
+        <span class="save-status" id="save-status-indicator">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Tự động lưu tiến độ
+        </span>
+      </div>
+      <div class="student-form-grid">
+        <div class="field-group">
+          <label class="field-label" for="student-school">Trường</label>
+          <input class="field-input" type="text" id="student-school" placeholder="Ví dụ: THPT Phan Châu Trinh" oninput="handleStudentInfoChange()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="student-name">Họ và tên</label>
+          <input class="field-input" type="text" id="student-name" placeholder="Nhập họ và tên đầy đủ" oninput="handleStudentInfoChange()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="student-class">Lớp</label>
+          <input class="field-input" type="text" id="student-class" placeholder="Ví dụ: 11/1" oninput="handleStudentInfoChange()">
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Progress & Scoreboard -->
+    <section class="kpi-grid" aria-label="Bảng theo dõi điểm số trực tiếp">
+      <div class="tile kpi-tile">
+        <div class="kpi-label">Tiến độ hoàn thành</div>
+        <div class="kpi-value" id="kpi-progress">0 <span class="kpi-unit">/ 18 câu</span></div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+      <div class="tile kpi-tile">
+        <div class="kpi-label">Phần I · Trắc nghiệm (12 câu)</div>
+        <div class="kpi-value" id="kpi-part1">0,00 <span class="kpi-unit">/ 3,00 đ</span></div>
+        <div class="kpi-caption" id="kpi-part1-sub">0/12 câu đúng (0,25đ/câu)</div>
+      </div>
+      <div class="tile kpi-tile">
+        <div class="kpi-label">Phần II · Đúng/Sai (4 câu)</div>
+        <div class="kpi-value" id="kpi-part2">0,00 <span class="kpi-unit">/ 4,00 đ</span></div>
+        <div class="kpi-caption" id="kpi-part2-sub">0/16 ý đúng (0,1–1,0đ/câu)</div>
+      </div>
+      <div class="tile kpi-tile">
+        <div class="kpi-label">Phần III · Tự luận (2 câu)</div>
+        <div class="kpi-value" id="kpi-part3">0,00 <span class="kpi-unit">/ 3,00 đ</span></div>
+        <div class="kpi-caption" id="kpi-part3-sub">Chấm theo ba-rem chuẩn</div>
+      </div>
+    </section>
+
+    <!-- Navigation & Filter Bar -->
+    <nav class="tile control-bar" aria-label="Điều hướng và lọc mức độ câu hỏi">
+      <div class="nav-pills">
+        <button type="button" class="pill-btn" onclick="scrollToSection('part-1')">Phần I (3,0đ)</button>
+        <button type="button" class="pill-btn" onclick="scrollToSection('part-2')">Phần II (4,0đ)</button>
+        <button type="button" class="pill-btn" onclick="scrollToSection('part-3')">Phần III (3,0đ)</button>
+        <button type="button" class="pill-btn" onclick="openSummaryReport()">Bảng kết quả</button>
+      </div>
+      <div class="filter-pills">
+        <button type="button" class="pill-btn active" id="filter-all" onclick="setDifficultyFilter('all')">Tất cả mức độ</button>
+        <button type="button" class="pill-btn" id="filter-nb" onclick="setDifficultyFilter('Nhận biết')">Nhận biết</button>
+        <button type="button" class="pill-btn" id="filter-th" onclick="setDifficultyFilter('Thông hiểu')">Thông hiểu</button>
+        <button type="button" class="pill-btn" id="filter-vd" onclick="setDifficultyFilter('Vận dụng')">Vận dụng</button>
+        <button type="button" class="btn-secondary" id="reset-all-btn" onclick="handleResetQuiz(this)">Làm lại bài</button>
+      </div>
+    </nav>
+
+    <!-- PART I: MULTIPLE CHOICE -->
+    <section class="part-section" id="part-1" aria-labelledby="part-1-heading">
+      <div class="part-header">
+        <div class="part-header-main">
+          <span class="part-eyebrow">Phần I · 3,0 điểm</span>
+          <h2 class="part-title" id="part-1-heading">Trắc nghiệm nhiều lựa chọn (12 câu)</h2>
+          <p class="part-desc">Chọn 01 phương án đúng nhất cho mỗi câu hỏi. Mỗi câu trả lời đúng được 0,25 điểm và hiển thị lời khen cùng giải thích chi tiết ngay lập tức.</p>
+        </div>
+        <span class="chip" id="part1-badge">0 / 12 đã làm</span>
+      </div>
+      <div class="questions-list" id="part1-container"></div>
+    </section>
+
+    <!-- PART II: TRUE / FALSE -->
+    <section class="part-section" id="part-2" aria-labelledby="part-2-heading">
+      <div class="part-header">
+        <div class="part-header-main">
+          <span class="part-eyebrow">Phần II · 4,0 điểm</span>
+          <h2 class="part-title" id="part-2-heading">Trắc nghiệm Đúng/Sai (4 câu × 4 ý)</h2>
+          <p class="part-desc">Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc Sai. Thang điểm chuẩn mỗi câu: đúng 1 ý (0,10đ), đúng 2 ý (0,25đ), đúng 3 ý (0,50đ), đúng cả 4 ý (1,00đ).</p>
+        </div>
+        <span class="chip" id="part2-badge">0 / 16 ý đã chọn</span>
+      </div>
+      <div class="questions-list" id="part2-container"></div>
+    </section>
+
+    <!-- PART III: ESSAY -->
+    <section class="part-section" id="part-3" aria-labelledby="part-3-heading">
+      <div class="part-header">
+        <div class="part-header-main">
+          <span class="part-eyebrow">Phần III · 3,0 điểm</span>
+          <h2 class="part-title" id="part-3-heading">Tự luận (2 câu)</h2>
+          <p class="part-desc">Trình bày câu trả lời vào khung nhập liệu bên dưới, sau đó bấm kiểm tra để hệ thống đối chiếu ý chính, xem hướng dẫn chấm chi tiết và xác nhận điểm theo ba-rem chuẩn.</p>
+        </div>
+        <span class="chip" id="part3-badge">0 / 3 mục đã kiểm tra</span>
+      </div>
+      <div class="questions-list" id="part3-container"></div>
+    </section>
+
+    <!-- Complete & Show Final Results CTA -->
+    <section class="submit-cta-tile" aria-label="Hoàn thành bài ôn tập">
+      <div>
+        <h2 style="margin: 0; font-family: var(--font-headline); font-size: var(--headline-size); font-weight: 700;">Hoàn thành bài ôn tập?</h2>
+        <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);" id="cta-status-text">
+          Bấm nút bên cạnh để tổng hợp bảng thống kê điểm số theo thang điểm 10, tỷ lệ đúng và chi tiết từng câu.
+        </p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+        <span class="inline-msg" id="cta-warning-msg"></span>
+        <button type="button" class="btn-primary" onclick="openSummaryReport()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Hoàn thành &amp; Xem kết quả
+        </button>
+      </div>
+    </section>
+
+    <!-- RESULTS SUMMARY DASHBOARD -->
+    <section class="summary-section is-hidden" id="summary-section" aria-labelledby="summary-heading">
+      <div class="section-title-row">
+        <div>
+          <span class="part-eyebrow">Tổng kết kết quả học tập</span>
+          <h2 id="summary-heading" style="margin-top: var(--space-xs);">Bảng thống kê kết quả ôn tập Tin học 11</h2>
+        </div>
+        <button type="button" onclick="sendCurrentResult()" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:0;border-radius:999px;background:#167244;color:white;font:600 15px system-ui;cursor:pointer;">Gửi kết quả cho giáo viên</button>
+          <button type="button" class="btn-secondary" onclick="exportSummaryReport()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Tải phiếu kết quả (.txt)
+        </button>
+      </div>
+
+      <div class="summary-header-grid">
+        <div class="score-hero-tile">
+          <span class="kpi-label">Tổng điểm (Thang điểm 10)</span>
+          <div class="score-big" id="summary-total-score">0,00</div>
+          <div id="summary-rank-chip"></div>
+          <div class="kpi-caption" id="summary-accuracy-text">Tỷ lệ trả lời đúng: 0%</div>
+        </div>
+        <div class="student-summary-tile">
+          <div class="kpi-label" style="margin-bottom: var(--space-xs);">Hồ sơ học sinh</div>
+          <div class="student-info-row">
+            <span style="color: var(--on-surface-variant);">Trường</span>
+            <strong id="sum-school">Chưa nhập</strong>
+          </div>
+          <div class="student-info-row">
+            <span style="color: var(--on-surface-variant);">Họ và tên</span>
+            <strong id="sum-name">Chưa nhập</strong>
+          </div>
+          <div class="student-info-row">
+            <span style="color: var(--on-surface-variant);">Lớp</span>
+            <strong id="sum-class">Chưa nhập</strong>
+          </div>
+          <div class="student-info-row">
+            <span style="color: var(--on-surface-variant);">Mức độ hoàn thành</span>
+            <strong id="sum-completion">0 / 18 câu</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="breakdown-card">
+          <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size);">Điểm số theo từng phần</h3>
+          <div class="bar-row">
+            <div class="bar-row-top">
+              <span>Phần I: Trắc nghiệm nhiều lựa chọn</span>
+              <strong class="mono" id="bar-p1-label">0,00 / 3,00 đ</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill-1" id="bar-p1-fill" style="width: 0%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-row-top">
+              <span>Phần II: Trắc nghiệm Đúng/Sai</span>
+              <strong class="mono" id="bar-p2-label">0,00 / 4,00 đ</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill-2" id="bar-p2-fill" style="width: 0%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-row-top">
+              <span>Phần III: Tự luận</span>
+              <strong class="mono" id="bar-p3-label">0,00 / 3,00 đ</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill-3" id="bar-p3-fill" style="width: 0%;"></div></div>
+          </div>
+        </div>
+
+        <div class="breakdown-card">
+          <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size);">Phân tích theo mức độ nhận thức</h3>
+          <div class="bar-row">
+            <div class="bar-row-top">
+              <span>Nhận biết</span>
+              <strong class="mono" id="bar-nb-label">0 / 0 đúng</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill-1" id="bar-nb-fill" style="width: 0%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-row-top">
+              <span>Thông hiểu</span>
+              <strong class="mono" id="bar-th-label">0 / 0 đúng</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill-2" id="bar-th-fill" style="width: 0%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-row-top">
+              <span>Vận dụng</span>
+              <strong class="mono" id="bar-vd-label">0 / 0 đúng</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill-3" id="bar-vd-fill" style="width: 0%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-table-wrap">
+        <h3 style="margin: 0 0 var(--space-md) 0; font-family: var(--font-headline); font-size: var(--subhead-size);">Bảng chi tiết kết quả từng câu</h3>
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Câu</th>
+              <th>Phần &amp; Chủ đề</th>
+              <th>Mức độ</th>
+              <th>Bài làm của bạn</th>
+              <th>Đáp án chuẩn</th>
+              <th>Trạng thái</th>
+              <th class="num-col">Điểm</th>
+            </tr>
+          </thead>
+          <tbody id="summary-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      Nội dung ôn tập và thang điểm được biên soạn bám sát đề cương ôn tập &amp; đề minh họa Tin học 11 Học kì I (Chủ đề 1–4, năm học 2026–2027).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const PRAISE_MESSAGES = [
+      `Xuất sắc! Bạn nắm kiến thức rất vững vàng!`,
+      `Tuyệt vời! Tư duy Tin học cực kì sắc bén!`,
+      `Chính xác hoàn toàn! Tiếp tục phát huy nhé!`,
+      `Quá đỉnh! Bạn đã ghi trọn điểm câu hỏi này!`,
+      `Chuẩn không cần chỉnh! Rất tự tin cho kì thi Học kì I!`
+    ];
+
+    const PART1_QUESTIONS = [
+      {
+        id: `p1_q1`,
+        num: 1,
+        topic: `Chủ đề 1 · Bài 1: Hệ điều hành`,
+        level: `Nhận biết`,
+        prompt: `Chức năng nào sau đây KHÔNG thuộc nhóm chức năng cơ bản của hệ điều hành?`,
+        options: [
+          { key: `A`, text: `Quản lí thiết bị và lưu trữ dữ liệu.` },
+          { key: `B`, text: `Tổ chức thực hiện các chương trình.` },
+          { key: `C`, text: `Cung cấp môi trường giao tiếp với người sử dụng.` },
+          { key: `D`, text: `Tự động sửa lỗi chính tả và định dạng văn bản trong tệp báo cáo.` }
+        ],
+        correct: `D`,
+        explanation: `Hệ điều hành đảm nhiệm quản lí thiết bị, lưu trữ dữ liệu, tổ chức thực hiện chương trình và cung cấp giao diện giao tiếp. Tự động sửa lỗi chính tả và định dạng văn bản là chức năng của phần mềm ứng dụng soạn thảo văn bản.`
+      },
+      {
+        id: `p1_q2`,
+        num: 2,
+        topic: `Chủ đề 1 · Bài 3: Phần mềm nguồn mở`,
+        level: `Nhận biết`,
+        prompt: `Đặc điểm nào sau đây đúng khi nói về phần mềm nguồn mở?`,
+        options: [
+          { key: `A`, text: `Người dùng được tự do sử dụng, nghiên cứu, sửa đổi và phân phối lại mã nguồn theo giấy phép.` },
+          { key: `B`, text: `Người dùng bắt buộc phải mua bản quyền giá cao trước khi tải về cài đặt.` },
+          { key: `C`, text: `Mã nguồn của phần mềm luôn được nhà sản xuất giữ bí mật tuyệt đối dưới dạng mã máy.` },
+          { key: `D`, text: `Phần mềm nguồn mở chỉ chạy được trên điện thoại thông minh, không chạy trên máy tính.` }
+        ],
+        correct: `A`,
+        explanation: `Phần mềm nguồn mở công bố mã nguồn và cho phép người dùng tự do sử dụng, nghiên cứu, sửa đổi cũng như phân phối lại theo điều khoản giấy phép (ví dụ GNU GPL). Các phương án B, C mô tả phần mềm thương mại/nguồn đóng; D sai về nền tảng vận hành.`
+      },
+      {
+        id: `p1_q3`,
+        num: 3,
+        topic: `Chủ đề 1 · Bài 4: Bên trong máy tính`,
+        level: `Nhận biết`,
+        prompt: `Thành phần nào bên trong thân máy tính đóng vai trò thực hiện điều khiển toàn bộ máy tính hoạt động theo chương trình?`,
+        options: [
+          { key: `A`, text: `Bộ nhớ trong (RAM).` },
+          { key: `B`, text: `Bộ nguồn (PSU).` },
+          { key: `C`, text: `Ổ đĩa cứng (SSD).` },
+          { key: `D`, text: `Bộ xử lí trung tâm (CPU).` }
+        ],
+        correct: `D`,
+        explanation: `Bộ xử lí trung tâm (CPU) chứa khối điều khiển (CU) và khối tính toán số học/logic (ALU), giữ vai trò tiếp nhận lệnh và điều khiển toàn bộ hoạt động của máy tính theo chương trình.`
+      },
+      {
+        id: `p1_q4`,
+        num: 4,
+        topic: `Chủ đề 1 · Bài 4: Biểu diễn số nhị phân`,
+        level: `Vận dụng`,
+        prompt: `Dãy nhị phân biểu diễn số nguyên thập phân 35 là dãy nào sau đây?`,
+        options: [
+          { key: `A`, text: `100101` },
+          { key: `B`, text: `100011` },
+          { key: `C`, text: `101011` },
+          { key: `D`, text: `110001` }
+        ],
+        correct: `B`,
+        explanation: `Ta phân tích: 35 = 32 + 2 + 1 = 1×2⁵ + 0×2⁴ + 0×2³ + 0×2² + 1×2¹ + 1×2⁰. Vậy dạng nhị phân của 35 là 100011 (đáp án B).`
+      },
+      {
+        id: `p1_q5`,
+        num: 5,
+        topic: `Chủ đề 2 · Bài 8: Thư điện tử Gmail`,
+        level: `Thông hiểu`,
+        prompt: `Trong dịch vụ thư điện tử Gmail, công cụ nào sau đây giúp người dùng sắp xếp, phân loại các thư trong hộp thư đến theo từng chủ đề để tiết kiệm thời gian tìm kiếm lại thư cũ?`,
+        options: [
+          { key: `A`, text: `Nhãn (Label).` },
+          { key: `B`, text: `Thư nháp (Drafts).` },
+          { key: `C`, text: `Hộp thư đi (Sent).` },
+          { key: `D`, text: `Thùng rác (Trash).` }
+        ],
+        correct: `A`,
+        explanation: `Nhãn (Label) trong Gmail cho phép gắn thẻ phân loại thư theo từng môn học, dự án hay chủ đề cụ thể, giúp lọc và tra cứu thư cũ cực kì nhanh chóng.`
+      },
+      {
+        id: `p1_q6`,
+        num: 6,
+        topic: `Chủ đề 2 · Bài 8: Mạng xã hội`,
+        level: `Thông hiểu`,
+        prompt: `Khi sử dụng mạng xã hội Facebook, để kiểm soát các bài viết do bạn bè gắn thẻ (tag) mình trước khi chúng xuất hiện trên dòng thời gian cá nhân, người dùng nên thiết lập tính năng nào trong mục Trang cá nhân và gắn thẻ?`,
+        options: [
+          { key: `A`, text: `Hủy kết bạn với tất cả những người thường xuyên đăng ảnh tập thể.` },
+          { key: `B`, text: `Chuyển chế độ hiển thị ngôn ngữ của trang cá nhân sang tiếng Anh.` },
+          { key: `C`, text: `Bật chế độ xét duyệt bài viết có gắn thẻ bạn trước khi bài viết xuất hiện trên trang cá nhân.` },
+          { key: `D`, text: `Xóa toàn bộ lịch sử tìm kiếm và các bài viết cũ trên trang cá nhân.` }
+        ],
+        correct: `C`,
+        explanation: `Tính năng xét duyệt (xem lại) bài viết có gắn thẻ cho phép chủ tài khoản kiểm tra và phê duyệt thủ công trước khi bài viết của bạn bè hiển thị lên dòng thời gian cá nhân.`
+      },
+      {
+        id: `p1_q7`,
+        num: 7,
+        topic: `Chủ đề 3 · Bài 9: Giao tiếp an toàn trên Internet`,
+        level: `Thông hiểu`,
+        prompt: `Hành vi nào sau đây tiềm ẩn nguy cơ mất an toàn thông tin cá nhân khi tham gia mạng xã hội?`,
+        options: [
+          { key: `A`, text: `Cài đặt quyền riêng tư giới hạn đối tượng xem bài viết trên trang cá nhân.` },
+          { key: `B`, text: `Đăng tải công khai ảnh chụp căn cước công dân, thẻ ngân hàng lên trang cá nhân.` },
+          { key: `C`, text: `Tìm hiểu và tuân thủ các điều khoản quy định bảo mật khi tham gia mạng xã hội.` },
+          { key: `D`, text: `Quản lí, bảo mật thông tin tài khoản và không chia sẻ mật khẩu cho người lạ.` }
+        ],
+        correct: `B`,
+        explanation: `Ảnh chụp căn cước công dân và thẻ ngân hàng chứa dữ liệu định danh và tài chính nhạy cảm. Việc đăng tải công khai khiến kẻ xấu dễ dàng lợi dụng để đánh cắp danh tính hoặc chiếm đoạt tài sản.`
+      },
+      {
+        id: `p1_q8`,
+        num: 8,
+        topic: `Chủ đề 3 · Bài 9: Phòng tránh lừa đảo số`,
+        level: `Vận dụng`,
+        prompt: `Minh nhận được tin nhắn qua mạng xã hội từ tài khoản của một người bạn thân nhờ chuyển gấp 2 triệu đồng vào một số tài khoản ngân hàng lạ với lí do “đang cấp cứu”. Cách xử lí nào sau đây là an toàn và đúng đắn nhất?`,
+        options: [
+          { key: `A`, text: `Chuyển tiền ngay lập tức vì tin tưởng đó là bạn thân của mình.` },
+          { key: `B`, text: `Nhắn tin hỏi mật khẩu tài khoản mạng xã hội của bạn để kiểm tra.` },
+          { key: `C`, text: `Gọi điện thoại trực tiếp qua số di động quen thuộc của bạn để xác minh trước khi thực hiện giao dịch.` },
+          { key: `D`, text: `Chia sẻ tin nhắn đó lên nhóm lớp để mọi người cùng chuyển tiền giúp.` }
+        ],
+        correct: `C`,
+        explanation: `Tài khoản mạng xã hội có thể bị chiếm quyền điều khiển (hack) để nhắn tin lừa đảo vay tiền. Luôn xác minh qua kênh liên lạc độc lập và tin cậy (như gọi điện thoại trực tiếp theo số quen biết) trước khi chuyển tiền.`
+      },
+      {
+        id: `p1_q9`,
+        num: 9,
+        topic: `Chủ đề 4 · Bài 10: Lưu trữ dữ liệu & quản lí`,
+        level: `Nhận biết`,
+        prompt: `Việc cập nhật dữ liệu trong bài toán quản lí bao gồm các thao tác cơ bản nào sau đây?`,
+        options: [
+          { key: `A`, text: `Thêm dữ liệu mới, chỉnh sửa dữ liệu đã có và xóa dữ liệu không còn phù hợp.` },
+          { key: `B`, text: `Sắp xếp dữ liệu, thống kê số lượng và in báo cáo ra giấy.` },
+          { key: `C`, text: `Sao lưu dữ liệu, nén tệp tin và gửi qua thư điện tử.` },
+          { key: `D`, text: `Thiết kế giao diện nhập liệu và nâng cấp phần cứng máy chủ.` }
+        ],
+        correct: `A`,
+        explanation: `Cập nhật dữ liệu gồm 3 thao tác cơ bản: Thêm (Insert), Sửa (Update) và Xóa (Delete). Các hoạt động sắp xếp, thống kê, kết xuất báo cáo thuộc nhóm khai thác thông tin.`
+      },
+      {
+        id: `p1_q10`,
+        num: 10,
+        topic: `Chủ đề 4 · Bài 11: Cơ sở dữ liệu`,
+        level: `Nhận biết`,
+        prompt: `Cơ sở dữ liệu (CSDL) được hiểu là gì?`,
+        options: [
+          { key: `A`, text: `Một phần mềm dùng để soạn thảo văn bản và tính toán bảng biểu.` },
+          { key: `B`, text: `Một ngôn ngữ lập trình bậc cao dùng để xây dựng trang web.` },
+          { key: `C`, text: `Tập hợp các thiết bị phần cứng dùng để kết nối mạng Internet.` },
+          { key: `D`, text: `Một tập hợp các dữ liệu có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính.` }
+        ],
+        correct: `D`,
+        explanation: `CSDL (Database) là tập hợp các dữ liệu có liên quan logic với nhau, được tổ chức khoa học và lưu trữ trên hệ thống máy tính để phục vụ nhiều người dùng và nhiều ứng dụng khai thác.`
+      },
+      {
+        id: `p1_q11`,
+        num: 11,
+        topic: `Chủ đề 4 · Bài 12: Hệ quản trị CSDL`,
+        level: `Nhận biết`,
+        prompt: `Hệ quản trị cơ sở dữ liệu (Hệ QTCSDL) là gì?`,
+        options: [
+          { key: `A`, text: `Tập hợp dữ liệu điểm thi của học sinh toàn trường lưu trong một tệp.` },
+          { key: `B`, text: `Phần mềm cung cấp phương thức để tạo lập, lưu trữ, cập nhật và truy xuất dữ liệu của CSDL, bảo mật và an toàn dữ liệu.` },
+          { key: `C`, text: `Người quản trị viên chịu trách nhiệm vận hành và sao lưu dữ liệu hằng ngày.` },
+          { key: `D`, text: `Máy chủ vật lí đặt tại trung tâm dữ liệu của nhà trường.` }
+        ],
+        correct: `B`,
+        explanation: `Hệ QTCSDL (DBMS) là phần mềm cung cấp môi trường và công cụ để định nghĩa, tạo lập, lưu trữ, cập nhật, truy xuất dữ liệu, đồng thời đảm bảo tính bảo mật, toàn vẹn và an toàn cho CSDL.`
+      },
+      {
+        id: `p1_q12`,
+        num: 12,
+        topic: `Chủ đề 4 · Bài 13: Cơ sở dữ liệu quan hệ`,
+        level: `Thông hiểu`,
+        prompt: `Trong mô hình cơ sở dữ liệu quan hệ, phát biểu nào sau đây mô tả đúng về đặc điểm của một bảng dữ liệu?`,
+        options: [
+          { key: `A`, text: `Các trường (cột) trong cùng một bảng có thể đặt trùng tên nhau nếu khác kiểu dữ liệu.` },
+          { key: `B`, text: `Trong một bảng có thể tồn tại hai bản ghi có giá trị khóa chính hoàn toàn giống nhau.` },
+          { key: `C`, text: `Mỗi cột (trường) thể hiện một thuộc tính của đối tượng được quản lí và chứa các dữ liệu có cùng một kiểu dữ liệu xác định.` },
+          { key: `D`, text: `Mọi bảng dữ liệu đều bắt buộc phải có ít nhất hai khóa ngoài để liên kết với các bảng khác.` }
+        ],
+        correct: `C`,
+        explanation: `Trong CSDL quan hệ: mỗi cột (trường) có tên duy nhất trong bảng, đại diện cho một thuộc tính và mọi giá trị trong cột đều tuân theo cùng một kiểu dữ liệu; giá trị khóa chính không được trùng nhau; bảng không bắt buộc phải có khóa ngoài.`
+      }
+    ];
+
+    const PART2_QUESTIONS = [
+      {
+        id: `p2_q1`,
+        num: 1,
+        topic: `Chủ đề 1 & 2 · Kết nối thiết bị, tìm kiếm & chia sẻ đám mây`,
+        level: `Vận dụng`,
+        prompt: `Một nhóm học sinh chuẩn bị thực hiện dự án làm video giới thiệu truyền thống nhà trường. Các bạn sử dụng máy tìm kiếm Google để tra cứu tư liệu dạng tệp PDF trên Internet, dùng dịch vụ lưu trữ đám mây (Google Drive) để chia sẻ thư mục dự án cho cả nhóm và kết nối máy tính xách tay với máy chiếu để trình chiếu thử nghiệm. Dưới đây là một số nhận định của các bạn trong nhóm:`,
+        items: [
+          {
+            key: `a`,
+            level: `Nhận biết`,
+            text: `Cổng HDMI cho phép truyền đồng thời cả tín hiệu hình ảnh độ phân giải cao và tín hiệu âm thanh từ máy tính sang máy chiếu.`,
+            correct: true,
+            explanation: `Đúng. HDMI (High-Definition Multimedia Interface) truyền tải đồng thời cả hình ảnh chất lượng cao lẫn âm thanh kĩ thuật số chỉ qua một sợi cáp.`
+          },
+          {
+            key: `b`,
+            level: `Thông hiểu`,
+            text: `Khi tìm kiếm tư liệu trên Google, các bạn có thể nhập từ khóa bằng tiếng nói và bổ sung cụm từ filetype:pdf để lọc kết quả dưới dạng tệp tin PDF.`,
+            correct: true,
+            explanation: `Đúng. Google hỗ trợ tìm kiếm bằng giọng nói và toán tử filetype:pdf giúp lọc chính xác các tài liệu có định dạng PDF.`
+          },
+          {
+            key: `c`,
+            level: `Thông hiểu`,
+            text: `Khi chia sẻ thư mục dự án trên Google Drive, nếu đặt chế độ phân quyền là “Người xem” thì tất cả thành viên trong nhóm đều có thể trực tiếp xóa hoặc chỉnh sửa nội dung tệp của nhau.`,
+            correct: false,
+            explanation: `Sai. Quyền “Người xem” (Viewer) chỉ cho phép xem (và tải xuống nếu không bị hạn chế), không thể chỉnh sửa hoặc xóa tệp. Muốn chỉnh sửa cần cấp quyền “Người chỉnh sửa” (Editor).`
+          },
+          {
+            key: `d`,
+            level: `Vận dụng`,
+            text: `Nếu phòng học chỉ có máy chiếu đời cũ sử dụng cổng VGA trong khi máy tính xách tay chỉ có cổng HDMI, khi dùng cáp chuyển đổi HDMI sang VGA để kết nối thì máy chiếu sẽ nhận được đồng thời cả hình ảnh và âm thanh từ máy tính.`,
+            correct: false,
+            explanation: `Sai. Cổng VGA chỉ hỗ trợ truyền tín hiệu hình ảnh tương tự (analog), không truyền âm thanh. Để có âm thanh phải kết nối riêng qua cổng âm thanh 3.5mm hoặc bộ chuyển đổi có ngõ ra audio.`
+          }
+        ]
+      },
+      {
+        id: `p2_q2`,
+        num: 2,
+        topic: `Chủ đề 3 · Bài 9: Giao tiếp an toàn trên Internet`,
+        level: `Thông hiểu`,
+        prompt: `Trong buổi sinh hoạt chuyên đề “Văn hóa ứng xử và giao tiếp an toàn trên Internet”, lớp 11A thảo luận về cách phòng tránh lừa đảo trên không gian số và quy tắc ứng xử trên mạng xã hội. Các ý kiến được đưa ra như sau:`,
+        items: [
+          {
+            key: `a`,
+            level: `Thông hiểu`,
+            text: `Khi nhận được tin nhắn kèm đường link lạ thông báo “trúng thưởng lớn” nhưng yêu cầu chuyển trước một khoản phí nhỏ để làm thủ tục nhận giải, người dùng nên thanh toán ngay vì mức phí rất nhỏ so với giải thưởng.`,
+            correct: false,
+            explanation: `Sai. Đây là kịch bản lừa đảo trực tuyến điển hình nhằm chiếm đoạt tiền hoặc đánh cắp tài khoản qua đường link giả mạo. Tuyệt đối không truy cập link lạ và không chuyển tiền.`
+          },
+          {
+            key: `b`,
+            level: `Nhận biết`,
+            text: `Khi tham gia mạng xã hội, người dùng cần tuân thủ quy tắc an toàn, bảo mật thông tin và tôn trọng quyền, lợi ích hợp pháp của tổ chức, cá nhân khác.`,
+            correct: true,
+            explanation: `Đúng. Đây là nguyên tắc nền tảng về đạo đức, văn hóa và tuân thủ pháp luật trong môi trường số.`
+          },
+          {
+            key: `c`,
+            level: `Thông hiểu`,
+            text: `Việc đăng bình luận xúc phạm, tung tin sai sự thật bôi nhọ danh dự bạn học trên mạng xã hội chỉ là chuyện đùa vui ảo, không vi phạm quy định của pháp luật.`,
+            correct: false,
+            explanation: `Sai. Hành vi xúc phạm nhân phẩm, bôi nhọ danh dự hay tung tin sai sự thật trên mạng đều vi phạm pháp luật (Luật An ninh mạng, các quy định về xử phạt hành chính hoặc hình sự).`
+          },
+          {
+            key: `d`,
+            level: `Vận dụng`,
+            text: `Khi phát hiện tài khoản mạng xã hội của mình bị mất quyền kiểm soát hoặc bị kẻ xấu lợi dụng nhắn tin vay tiền, người dùng cần nhanh chóng khôi phục, đổi mật khẩu bảo mật và thông báo kịp thời cho người thân, bạn bè (hoặc cơ quan chức năng khi cần thiết).`,
+            correct: true,
+            explanation: `Đúng. Khôi phục quyền kiểm soát, tăng cường bảo mật (đổi mật khẩu mạnh, bật xác thực 2 yếu tố) và cảnh báo kịp thời giúp ngăn chặn thiệt hại lan rộng cho người quen.`
+          }
+        ]
+      },
+      {
+        id: `p2_q3`,
+        num: 3,
+        topic: `Chủ đề 4 · Bài 11 & 12: CSDL & Hệ QTCSDL`,
+        level: `Thông hiểu`,
+        prompt: `Trường THPT X chuyển đổi từ việc quản lí hồ sơ học sinh bằng sổ giấy và các tệp bảng tính rời rạc sang sử dụng hệ thống phần mềm quản lí nhà trường có tích hợp Hệ quản trị cơ sở dữ liệu (Hệ QTCSDL). Xét các nhận định sau về hệ thống mới này:`,
+        items: [
+          {
+            key: `a`,
+            level: `Thông hiểu`,
+            text: `Hệ QTCSDL cung cấp phương tiện kiểm soát quyền truy cập dữ liệu, giúp phân quyền để giáo viên bộ môn chỉ cập nhật được điểm môn mình dạy mà không sửa được điểm của môn khác.`,
+            correct: true,
+            explanation: `Đúng. Hệ QTCSDL có chức năng phân quyền và bảo mật, quy định rõ quyền đọc/ghi/cập nhật của từng nhóm người dùng trên từng phần dữ liệu.`
+          },
+          {
+            key: `b`,
+            level: `Thông hiểu`,
+            text: `Dữ liệu lưu trữ trong CSDL hoàn toàn không bao giờ bị mất mát ngay cả khi máy chủ gặp sự cố hỏng ổ cứng, do đó nhà trường không cần thực hiện sao lưu dự phòng định kỳ.`,
+            correct: false,
+            explanation: `Sai. Phần cứng vẫn có thể hỏng hóc hoặc gặp sự cố mất điện, tấn công mạng. Vì vậy sao lưu dự phòng (backup) định kỳ là yêu cầu bắt buộc để đảm bảo an toàn dữ liệu.`
+          },
+          {
+            key: `c`,
+            level: `Nhận biết`,
+            text: `So với việc lưu trữ rời rạc ở nhiều tệp bảng tính khác nhau, việc tổ chức lưu trữ dưới dạng CSDL giúp hạn chế tối đa sự dư thừa dữ liệu và đảm bảo tính nhất quán thông tin học sinh.`,
+            correct: true,
+            explanation: `Đúng. Tổ chức dữ liệu tập trung, có cấu trúc trong CSDL giúp giảm trùng lặp (dư thừa) và tránh mâu thuẫn dữ liệu giữa các bộ phận.`
+          },
+          {
+            key: `d`,
+            level: `Vận dụng`,
+            text: `Trong kì tuyển sinh đầu cấp, nếu có 5 nhân viên văn phòng cùng truy cập vào hệ thống tại một thời điểm để nhập hồ sơ thí sinh thì bắt buộc 4 người phải thoát ra chờ đến lượt, vì Hệ QTCSDL không thể kiểm soát các giao dịch truy cập đồng thời.`,
+            correct: false,
+            explanation: `Sai. Hệ QTCSDL hỗ trợ quản lí giao dịch và kiểm soát truy cập đồng thời (concurrency control), cho phép nhiều người dùng làm việc cùng lúc mà không gây xung đột dữ liệu.`
+          }
+        ]
+      },
+      {
+        id: `p2_q4`,
+        num: 4,
+        topic: `Chủ đề 4 · Bài 13: Cơ sở dữ liệu quan hệ`,
+        level: `Vận dụng`,
+        prompt: `Cho một phần cấu trúc CSDL quản lí thư viện trường học gồm 2 bảng: Bảng SACH(MaSach, TenSach, TacGia, NamXuatBan) có khóa chính là MaSach; Bảng MUON_TRA(SoPhieu, MaSach, MaTheHS, NgayMuon, NgayTra) có khóa chính là SoPhieu. Dưới đây là các phát biểu về cấu trúc, kiểu dữ liệu và liên kết dữ liệu của CSDL quan hệ trên:`,
+        items: [
+          {
+            key: `a`,
+            level: `Nhận biết`,
+            text: `Bảng SACH gồm 4 trường là MaSach, TenSach, TacGia, NamXuatBan, trong đó mỗi bản ghi (hàng) lưu trữ các thông tin về một đầu sách cụ thể.`,
+            correct: true,
+            explanation: `Đúng. Trong bảng quan hệ, các cột gọi là trường (thuộc tính) và mỗi hàng là một bản ghi mô tả thông tin đầy đủ của một đối tượng (một đầu sách).`
+          },
+          {
+            key: `b`,
+            level: `Nhận biết`,
+            text: `Trong một bảng của CSDL quan hệ, dữ liệu tại các bản ghi thuộc cùng một trường (cột) có thể nhận nhiều kiểu dữ liệu khác nhau tùy ý.`,
+            correct: false,
+            explanation: `Sai. Mọi giá trị trong cùng một trường (cột) của bảng quan hệ bắt buộc phải đồng nhất về một kiểu dữ liệu xác định.`
+          },
+          {
+            key: `c`,
+            level: `Thông hiểu`,
+            text: `Trong mối quan hệ giữa hai bảng trên, trường MaSach ở bảng SACH đóng vai trò là khóa ngoài tham chiếu đến khóa chính của bảng MUON_TRA.`,
+            correct: false,
+            explanation: `Sai. Ngược lại mới chính xác: MaSach là khóa chính của bảng SACH; còn trường MaSach nằm trong bảng MUON_TRA mới đóng vai trò khóa ngoài tham chiếu đến khóa chính MaSach của bảng SACH.`
+          },
+          {
+            key: `d`,
+            level: `Vận dụng`,
+            text: `Nhờ liên kết dữ liệu giữa hai bảng qua trường MaSach, khi cần thống kê các lượt mượn kèm theo tên sách và tên tác giả, hệ thống chỉ cần ghép nối dữ liệu hai bảng theo khóa mà không cần nhập lặp lại tên sách hay tác giả vào bảng MUON_TRA.`,
+            correct: true,
+            explanation: `Đúng. Đây chính là lợi ích cốt lõi của khóa ngoài và phép kết nối (join) hai bảng trong CSDL quan hệ: tiết kiệm lưu trữ và giữ dữ liệu nhất quán.`
+          }
+        ]
+      }
+    ];
+
+    const PART3_ESSAYS = [
+      {
+        id: `p3_q1a`,
+        questionGroup: `Câu 1 (2,0 điểm)`,
+        label: `Câu 1a (1,0 điểm)`,
+        topic: `Chủ đề 4 · Bài 13: Khóa chính trong CSDL quan hệ`,
+        level: `Vận dụng`,
+        maxPoints: 1.0,
+        hasTables: true,
+        prompt: `Xác định khóa chính của từng bảng (LOAI_HANG và HANG_HOA) và giải thích ngắn gọn lí do chọn.`,
+        placeholder: `Ví dụ:\n- Bảng LOAI_HANG: Khóa chính là ...\n  Giải thích: ...\n- Bảng HANG_HOA: Khóa chính là ...\n  Giải thích: ...`,
+        modelAnswer: `• Bảng LOAI_HANG: Khóa chính là MaLoai (0,25đ). Lí do: Mỗi nhóm loại hàng có một mã duy nhất, không trùng lặp và không để trống, dùng để phân biệt các loại hàng (0,25đ).\n• Bảng HANG_HOA: Khóa chính là MaHH (0,25đ). Lí do: Mỗi mặt hàng có một mã riêng biệt xác định duy nhất một bản ghi hàng hóa; các trường khác như TenHH, DonViTinh, DonGia, MaLoai có thể trùng lặp giá trị (0,25đ).`,
+        rubric: [
+          { id: `r1a_1`, text: `Xác định đúng khóa chính bảng LOAI_HANG là MaLoai`, points: 0.25, keywords: [`maloai`] },
+          { id: `r1a_2`, text: `Giải thích đúng lí do chọn MaLoai (duy nhất, không trùng lặp/không rỗng, phân biệt từng loại hàng)`, points: 0.25, keywords: [`duy nhất`, `không trùng`, `phân biệt`, `riêng`] },
+          { id: `r1a_3`, text: `Xác định đúng khóa chính bảng HANG_HOA là MaHH`, points: 0.25, keywords: [`mahh`] },
+          { id: `r1a_4`, text: `Giải thích đúng lí do chọn MaHH (xác định duy nhất mỗi mặt hàng; các trường khác có thể trùng)`, points: 0.25, keywords: [`mặt hàng`, `bản ghi`, `duy nhất`, `không trùng`, `trùng`] }
+        ]
+      },
+      {
+        id: `p3_q1b`,
+        questionGroup: `Câu 1 (2,0 điểm)`,
+        label: `Câu 1b (1,0 điểm)`,
+        topic: `Chủ đề 4 · Bài 13: Khóa ngoài & Tham chiếu`,
+        level: `Vận dụng`,
+        maxPoints: 1.0,
+        hasTables: false,
+        prompt: `Xác định khóa ngoài (nếu có) của từng bảng và chỉ rõ khóa ngoài đó tham chiếu tới khóa chính của bảng nào.`,
+        placeholder: `Ví dụ:\n- Bảng LOAI_HANG: ...\n- Bảng HANG_HOA: ...\n- Tham chiếu: ...`,
+        modelAnswer: `• Bảng LOAI_HANG: Không có khóa ngoài (0,25đ).\n• Bảng HANG_HOA: Có 01 khóa ngoài là trường MaLoai (0,50đ).\n• Tham chiếu: Khóa ngoài MaLoai của bảng HANG_HOA tham chiếu tới khóa chính MaLoai của bảng LOAI_HANG nhằm liên kết mỗi mặt hàng với nhóm loại hàng tương ứng (0,25đ).`,
+        rubric: [
+          { id: `r1b_1`, text: `Nêu đúng bảng LOAI_HANG không có khóa ngoài`, points: 0.25, keywords: [`không có`, `loai_hang`] },
+          { id: `r1b_2`, text: `Xác định đúng bảng HANG_HOA có khóa ngoài là trường MaLoai`, points: 0.50, keywords: [`maloai`, `hang_hoa`] },
+          { id: `r1b_3`, text: `Chỉ rõ MaLoai (HANG_HOA) tham chiếu tới khóa chính MaLoai của bảng LOAI_HANG`, points: 0.25, keywords: [`tham chiếu`, `liên kết`, `loai_hang`] }
+        ]
+      },
+      {
+        id: `p3_q2`,
+        questionGroup: `Câu 2 (1,0 điểm)`,
+        label: `Câu 2 (1,0 điểm)`,
+        topic: `Chủ đề 4 · Bài 11: Phân loại Cơ sở dữ liệu`,
+        level: `Nhận biết`,
+        maxPoints: 1.0,
+        hasTables: false,
+        prompt: `Theo cách thức tổ chức và lưu trữ dữ liệu trên hệ thống máy tính, Cơ sở dữ liệu được phân thành những loại cơ bản nào? Nêu định nghĩa của từng loại.`,
+        placeholder: `Ví dụ:\nCơ sở dữ liệu được phân thành 2 loại cơ bản:\n1. ...\n2. ...`,
+        modelAnswer: `• Phân loại: Có 2 loại cơ bản là Cơ sở dữ liệu tập trung và Cơ sở dữ liệu phân tán (0,50đ).\n• CSDL tập trung: Là CSDL được lưu trữ tập trung trên một máy tính (hoặc một cụm máy chủ tại một địa điểm duy nhất) (0,25đ).\n• CSDL phân tán: Là tập hợp dữ liệu có liên quan với nhau (về mặt logic) nhưng được lưu trữ phân tán trên nhiều máy tính khác nhau của một mạng máy tính (0,25đ).`,
+        rubric: [
+          { id: `r2_1`, text: `Nêu đúng 2 loại cơ bản: CSDL tập trung và CSDL phân tán`, points: 0.50, keywords: [`tập trung`, `phân tán`] },
+          { id: `r2_2`, text: `Định nghĩa đúng CSDL tập trung (lưu trữ trên một máy tính hoặc cụm máy chủ tại một địa điểm)`, points: 0.25, keywords: [`một máy`, `cụm máy chủ`, `một địa điểm`, `tập trung`] },
+          { id: `r2_3`, text: `Định nghĩa đúng CSDL phân tán (dữ liệu liên quan logic, lưu trên nhiều máy tính khác nhau qua mạng)`, points: 0.25, keywords: [`nhiều máy`, `mạng máy tính`, `logic`, `phân tán`] }
+        ]
+      }
+    ];
+
+    const appState = {
+      student: { school: ``, name: ``, className: `` },
+      p1Answers: {},
+      p2Answers: {},
+      p3Texts: {},
+      p3Checked: {},
+      p3Rubric: {},
+      currentFilter: `all`,
+      summaryVisible: false
+    };
+
+    function formatVN(num) {
+      return Number(num).toFixed(2).replace(`.`, `,`);
+    }
+
+    function escapeHTML(str) {
+      if (!str) return ``;
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function pickPraise(indexSeed) {
+      return PRAISE_MESSAGES[indexSeed % PRAISE_MESSAGES.length];
+    }
+
+    function getLevelChipClass(level) {
+      if (level === `Nhận biết`) return `chip`;
+      if (level === `Thông hiểu`) return `chip chip-warning`;
+      return `chip chip-secondary`;
+    }
+
+    function calcPart2QuestionScore(qId) {
+      const q = PART2_QUESTIONS.find(item => item.id === qId);
+      if (!q) return { correctCount: 0, answeredCount: 0, points: 0 };
+      const ans = appState.p2Answers[qId] || {};
+      let correctCount = 0;
+      let answeredCount = 0;
+      q.items.forEach(it => {
+        if (ans[it.key] === true || ans[it.key] === false) {
+          answeredCount += 1;
+          if (ans[it.key] === it.correct) {
+            correctCount += 1;
+          }
+        }
+      });
+      let points = 0;
+      if (correctCount === 1) points = 0.10;
+      else if (correctCount === 2) points = 0.25;
+      else if (correctCount === 3) points = 0.50;
+      else if (correctCount === 4) points = 1.00;
+      return { correctCount, answeredCount, points };
+    }
+
+    function calcEssayScore(essayId) {
+      const essay = PART3_ESSAYS.find(e => e.id === essayId);
+      if (!essay) return 0;
+      const checkedMap = appState.p3Rubric[essayId] || {};
+      let total = 0;
+      essay.rubric.forEach(r => {
+        if (checkedMap[r.id]) {
+          total += r.points;
+        }
+      });
+      return Math.min(essay.maxPoints, Number(total.toFixed(2)));
+    }
+
+    function computeAllScores() {
+      let p1Score = 0;
+      let p1Correct = 0;
+      let p1Answered = 0;
+      PART1_QUESTIONS.forEach(q => {
+        const chosen = appState.p1Answers[q.id];
+        if (chosen) {
+          p1Answered += 1;
+          if (chosen === q.correct) {
+            p1Correct += 1;
+            p1Score += 0.25;
+          }
+        }
+      });
+
+      let p2Score = 0;
+      let p2CorrectItems = 0;
+      let p2AnsweredItems = 0;
+      let p2CompletedQuestions = 0;
+      PART2_QUESTIONS.forEach(q => {
+        const res = calcPart2QuestionScore(q.id);
+        p2Score += res.points;
+        p2CorrectItems += res.correctCount;
+        p2AnsweredItems += res.answeredCount;
+        if (res.answeredCount === 4) p2CompletedQuestions += 1;
+      });
+
+      let p3Score = 0;
+      let p3CheckedCount = 0;
+      PART3_ESSAYS.forEach(e => {
+        p3Score += calcEssayScore(e.id);
+        if (appState.p3Checked[e.id]) p3CheckedCount += 1;
+      });
+      const p3CompletedQuestions = (appState.p3Checked[`p3_q1a`] || appState.p3Checked[`p3_q1b`] ? 1 : 0) + (appState.p3Checked[`p3_q2`] ? 1 : 0);
+
+      const totalScore = Number((p1Score + p2Score + p3Score).toFixed(2));
+      const completedQuestions = p1Answered + p2CompletedQuestions + p3CompletedQuestions;
+
+      const levelStats = {
+        'Nhận biết': { total: 0, correct: 0 },
+        'Thông hiểu': { total: 0, correct: 0 },
+        'Vận dụng': { total: 0, correct: 0 }
+      };
+
+      PART1_QUESTIONS.forEach(q => {
+        levelStats[q.level].total += 1;
+        if (appState.p1Answers[q.id] === q.correct) {
+          levelStats[q.level].correct += 1;
+        }
+      });
+
+      PART2_QUESTIONS.forEach(q => {
+        const ans = appState.p2Answers[q.id] || {};
+        q.items.forEach(it => {
+          levelStats[it.level].total += 1;
+          if (ans[it.key] === it.correct) {
+            levelStats[it.level].correct += 1;
+          }
+        });
+      });
+
+      PART3_ESSAYS.forEach(e => {
+        levelStats[e.level].total += 1;
+        if (calcEssayScore(e.id) >= e.maxPoints * 0.5 && appState.p3Checked[e.id]) {
+          levelStats[e.level].correct += 1;
+        }
+      });
+
+      const totalUnits = PART1_QUESTIONS.length + (PART2_QUESTIONS.length * 4) + PART3_ESSAYS.length;
+      let correctUnits = p1Correct + p2CorrectItems;
+      PART3_ESSAYS.forEach(e => {
+        if (appState.p3Checked[e.id] && calcEssayScore(e.id) >= e.maxPoints * 0.5) {
+          correctUnits += 1;
+        }
+      });
+      const accuracyPct = totalUnits > 0 ? Math.round((correctUnits / totalUnits) * 100) : 0;
+
+      return {
+        p1Score: Number(p1Score.toFixed(2)),
+        p1Correct,
+        p1Answered,
+        p2Score: Number(p2Score.toFixed(2)),
+        p2CorrectItems,
+        p2AnsweredItems,
+        p3Score: Number(p3Score.toFixed(2)),
+        p3CheckedCount,
+        totalScore,
+        completedQuestions,
+        accuracyPct,
+        levelStats
+      };
+    }
+
+    function updateKPIs() {
+      const s = computeAllScores();
+      const elProgress = document.getElementById(`kpi-progress`);
+      const elBar = document.getElementById(`progress-bar-fill`);
+      const elP1 = document.getElementById(`kpi-part1`);
+      const elP1Sub = document.getElementById(`kpi-part1-sub`);
+      const elP2 = document.getElementById(`kpi-part2`);
+      const elP2Sub = document.getElementById(`kpi-part2-sub`);
+      const elP3 = document.getElementById(`kpi-part3`);
+      const elP3Sub = document.getElementById(`kpi-part3-sub`);
+
+      const elB1 = document.getElementById(`part1-badge`);
+      const elB2 = document.getElementById(`part2-badge`);
+      const elB3 = document.getElementById(`part3-badge`);
+
+      if (elProgress) elProgress.innerHTML = `${s.completedQuestions} <span class="kpi-unit">/ 18 câu</span>`;
+      if (elBar) elBar.style.width = `${Math.round((s.completedQuestions / 18) * 100)}%`;
+
+      if (elP1) elP1.innerHTML = `${formatVN(s.p1Score)} <span class="kpi-unit">/ 3,00 đ</span>`;
+      if (elP1Sub) elP1Sub.textContent = `${s.p1Correct}/12 câu đúng (0,25đ/câu)`;
+
+      if (elP2) elP2.innerHTML = `${formatVN(s.p2Score)} <span class="kpi-unit">/ 4,00 đ</span>`;
+      if (elP2Sub) elP2Sub.textContent = `${s.p2CorrectItems}/16 ý đúng (0,1–1,0đ/câu)`;
+
+      if (elP3) elP3.innerHTML = `${formatVN(s.p3Score)} <span class="kpi-unit">/ 3,00 đ</span>`;
+      if (elP3Sub) elP3Sub.textContent = `${s.p3CheckedCount}/3 mục tự luận đã chấm`;
+
+      if (elB1) elB1.textContent = `${s.p1Answered} / 12 đã làm`;
+      if (elB2) elB2.textContent = `${s.p2AnsweredItems} / 16 ý đã chọn`;
+      if (elB3) elB3.textContent = `${s.p3CheckedCount} / 3 mục đã kiểm tra`;
+
+      if (appState.summaryVisible) {
+        renderSummaryDashboard();
+      }
+    }
+
+    function renderPart1() {
+      const container = document.getElementById(`part1-container`);
+      if (!container) return;
+
+      container.innerHTML = PART1_QUESTIONS.map((q, idx) => {
+        const chosen = appState.p1Answers[q.id];
+        const isAnswered = Boolean(chosen);
+        const isCorrect = chosen === q.correct;
+        const hiddenClass = (appState.currentFilter !== `all` && appState.currentFilter !== q.level) ? `is-hidden` : ``;
+
+        const optionsHtml = q.options.map(opt => {
+          let cls = `option-btn`;
+          if (isAnswered) {
+            if (opt.key === q.correct) cls += ` is-correct`;
+            else if (opt.key === chosen && chosen !== q.correct) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="selectPart1Option('${q.id}', '${opt.key}')">
+              <span class="option-letter">${opt.key}</span>
+              <span class="option-text">${escapeHTML(opt.text)}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let feedbackHtml = `<div class="feedback-box is-hidden" id="fb-${q.id}"></div>`;
+        if (isAnswered) {
+          const fbClass = isCorrect ? `is-correct` : `is-wrong`;
+          const titleText = isCorrect
+            ? pickPraise(idx)
+            : `Chưa chính xác — Đáp án đúng là ${q.correct}`;
+          const ptsText = isCorrect ? `+0,25 điểm` : `0,00 điểm`;
+          feedbackHtml = `
+            <div class="feedback-box ${fbClass}" id="fb-${q.id}">
+              <div class="feedback-header">
+                <span class="feedback-title">
+                  ${isCorrect
+                    ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+                    : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`
+                  }
+                  ${escapeHTML(titleText)}
+                </span>
+                <span class="chip ${isCorrect ? 'chip-positive' : 'chip-error'}">${ptsText}</span>
+              </div>
+              <p class="feedback-explain"><strong>Giải thích:</strong> ${escapeHTML(q.explanation)}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="question-card ${hiddenClass}" id="card-${q.id}">
+            <div class="question-top">
+              <div class="question-badges">
+                <span class="question-num">Câu ${q.num}</span>
+                <span class="${getLevelChipClass(q.level)}">${q.level}</span>
+                <span class="chip chip-neutral">${escapeHTML(q.topic)}</span>
+              </div>
+              <span class="chip chip-neutral">0,25 điểm</span>
+            </div>
+            <p class="question-prompt">${escapeHTML(q.prompt)}</p>
+            <div class="options-grid">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderPart2() {
+      const container = document.getElementById(`part2-container`);
+      if (!container) return;
+
+      container.innerHTML = PART2_QUESTIONS.map((q, qIdx) => {
+        const res = calcPart2QuestionScore(q.id);
+        const ans = appState.p2Answers[q.id] || {};
+
+        const matchesFilter = appState.currentFilter === `all` ||
+          q.level === appState.currentFilter ||
+          q.items.some(it => it.level === appState.currentFilter);
+        const hiddenClass = matchesFilter ? `` : `is-hidden`;
+
+        const dotsHtml = q.items.map(it => {
+          const val = ans[it.key];
+          let dotCls = `tf-dot`;
+          if (val === true || val === false) {
+            dotCls += (val === it.correct) ? ` done-correct` : ` done-wrong`;
+          }
+          return `<span class="${dotCls}" title="Ý ${it.key})"></span>`;
+        }).join(``);
+
+        const itemsHtml = q.items.map((it, itIdx) => {
+          const val = ans[it.key];
+          const answered = (val === true || val === false);
+          const isRight = answered && (val === it.correct);
+
+          let trueBtnCls = `tf-btn`;
+          let falseBtnCls = `tf-btn`;
+          if (answered) {
+            if (val === true) {
+              trueBtnCls += it.correct ? ` selected-correct` : ` selected-wrong`;
+              if (!it.correct) falseBtnCls += ` reveal-correct`;
+            } else {
+              falseBtnCls += !it.correct ? ` selected-correct` : ` selected-wrong`;
+              if (it.correct) trueBtnCls += ` reveal-correct`;
+            }
+          }
+
+          let itemFbHtml = ``;
+          if (answered) {
+            const praise = pickPraise(qIdx * 4 + itIdx);
+            const ansText = it.correct ? `Đúng` : `Sai`;
+            itemFbHtml = `
+              <div class="feedback-box ${isRight ? 'is-correct' : 'is-wrong'}">
+                <div class="feedback-header">
+                  <span class="feedback-title">
+                    ${isRight ? escapeHTML(praise) : `Chưa chính xác — Đáp án đúng là: ${ansText}`}
+                  </span>
+                </div>
+                <p class="feedback-explain">${escapeHTML(it.explanation)}</p>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="tf-item">
+              <div class="tf-item-row">
+                <div class="tf-item-text">
+                  <div class="tf-item-label-row">
+                    <span class="tf-letter">Ý ${it.key})</span>
+                    <span class="${getLevelChipClass(it.level)}">${it.level}</span>
+                  </div>
+                  <div>${escapeHTML(it.text)}</div>
+                </div>
+                <div class="tf-controls">
+                  <button type="button" class="${trueBtnCls}" onclick="selectPart2Option('${q.id}', '${it.key}', true)">Đúng</button>
+                  <button type="button" class="${falseBtnCls}" onclick="selectPart2Option('${q.id}', '${it.key}', false)">Sai</button>
+                </div>
+              </div>
+              ${itemFbHtml}
+            </div>
+          `;
+        }).join(``);
+
+        let perfectBanner = ``;
+        if (res.answeredCount === 4 && res.correctCount === 4) {
+          perfectBanner = `
+            <div class="feedback-box is-correct">
+              <div class="feedback-header">
+                <span class="feedback-title">Hoàn hảo 4/4 ý! Bạn đạt trọn vẹn 1,00 điểm câu này!</span>
+                <span class="chip chip-positive">+1,00 điểm</span>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="question-card ${hiddenClass}" id="card-${q.id}">
+            <div class="question-top">
+              <div class="question-badges">
+                <span class="question-num">Câu ${q.num}</span>
+                <span class="chip chip-neutral">${escapeHTML(q.topic)}</span>
+              </div>
+              <span class="chip ${res.points === 1 ? 'chip-positive' : 'chip'}">${formatVN(res.points)} / 1,00 điểm</span>
+            </div>
+            <p class="question-prompt">${escapeHTML(q.prompt)}</p>
+            <div class="tf-score-bar">
+              <div style="display: flex; align-items: center; gap: var(--space-sm); font-size: var(--label-size);">
+                <span style="color: var(--on-surface-variant);">Trạng thái 4 ý:</span>
+                <div class="tf-dots">${dotsHtml}</div>
+                <strong>${res.correctCount}/4 ý đúng</strong>
+              </div>
+              <span style="font-size: var(--small-size); color: var(--on-surface-variant);">
+                Quy tắc chấm: 1 ý = 0,10đ · 2 ý = 0,25đ · 3 ý = 0,50đ · 4 ý = 1,00đ
+              </span>
+            </div>
+            <div class="tf-items">${itemsHtml}</div>
+            ${perfectBanner}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderPart3() {
+      const container = document.getElementById(`part3-container`);
+      if (!container) return;
+
+      const tablesHtml = `
+        <div class="db-tables-grid">
+          <div class="db-table-card">
+            <h4 class="db-table-title">Bảng <span class="mono">LOAI_HANG</span> (Quản lí các nhóm loại hàng)</h4>
+            <table class="data-table">
+              <thead>
+                <tr><th class="mono">MaLoai</th><th class="mono">TenLoai</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">LH01</td><td>Đồ uống</td></tr>
+                <tr><td class="mono">LH02</td><td>Thực phẩm khô</td></tr>
+                <tr><td class="mono">LH03</td><td>Hóa mỹ phẩm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="db-table-card">
+            <h4 class="db-table-title">Bảng <span class="mono">HANG_HOA</span> (Quản lí danh mục từng mặt hàng)</h4>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="mono">MaHH</th>
+                  <th class="mono">TenHH</th>
+                  <th class="mono">DonViTinh</th>
+                  <th class="mono">DonGia</th>
+                  <th class="mono">MaLoai</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">HH01</td><td>Sữa tươi tiệt trùng 1L</td><td>Hộp</td><td class="mono">32000</td><td class="mono">LH01</td></tr>
+                <tr><td class="mono">HH02</td><td>Mì gói Hảo Hảo</td><td>Thùng</td><td class="mono">115000</td><td class="mono">LH02</td></tr>
+                <tr><td class="mono">HH03</td><td>Nước suối 500ml</td><td>Chai</td><td class="mono">5000</td><td class="mono">LH01</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const q1a = PART3_ESSAYS[0];
+      const q1b = PART3_ESSAYS[1];
+      const q2 = PART3_ESSAYS[2];
+
+      const q1Hidden = (appState.currentFilter !== `all` && appState.currentFilter !== `Vận dụng`) ? `is-hidden` : ``;
+      const q2Hidden = (appState.currentFilter !== `all` && appState.currentFilter !== `Nhận biết`) ? `is-hidden` : ``;
+
+      function buildEssayBlock(e) {
+        const textVal = appState.p3Texts[e.id] || ``;
+        const isChecked = Boolean(appState.p3Checked[e.id]);
+        const scoreVal = calcEssayScore(e.id);
+        const rubricMap = appState.p3Rubric[e.id] || {};
+
+        let rubricFeedbackHtml = ``;
+        if (isChecked) {
+          const hitAll = scoreVal >= e.maxPoints;
+          const hitSome = scoreVal > 0 && scoreVal < e.maxPoints;
+          const fbCls = hitAll ? `is-correct` : (hitSome ? `is-info` : `is-wrong`);
+          const titleTxt = hitAll
+            ? `Tuyệt vời! Bài tự luận của bạn đạt trọn vẹn ${formatVN(scoreVal)} điểm!`
+            : (hitSome
+              ? `Khá tốt! Bạn đã nêu đúng một số ý trọng tâm (${formatVN(scoreVal)} / ${formatVN(e.maxPoints)} điểm).`
+              : `Hãy đối chiếu đáp án chuẩn bên dưới và bổ sung các ý còn thiếu nhé!`);
+
+          const checklistHtml = e.rubric.map(r => {
+            const checkedAttr = rubricMap[r.id] ? `checked` : ``;
+            return `
+              <label class="rubric-check-label">
+                <input type="checkbox" ${checkedAttr} onchange="toggleRubricItem('${e.id}', '${r.id}', this.checked)">
+                <span style="flex: 1;">${escapeHTML(r.text)}</span>
+                <span class="rubric-pts">+${formatVN(r.points)}đ</span>
+              </label>
+            `;
+          }).join(``);
+
+          rubricFeedbackHtml = `
+            <div class="rubric-box">
+              <div class="feedback-box ${fbCls}" style="margin: 0;">
+                <div class="feedback-header">
+                  <span class="feedback-title">${escapeHTML(titleTxt)}</span>
+                  <span class="chip ${hitAll ? 'chip-positive' : 'chip'}">${formatVN(scoreVal)} / ${formatVN(e.maxPoints)} điểm</span>
+                </div>
+                <p class="feedback-explain" style="white-space: pre-line;"><strong>Hướng dẫn chấm chuẩn:</strong>\n${escapeHTML(e.modelAnswer)}</p>
+              </div>
+              <div style="font-size: var(--label-size); font-weight: 600; color: var(--on-surface); margin-top: var(--space-xs);">
+                Ba-rem đối chiếu chi tiết (hệ thống tự gợi ý theo từ khóa — bạn có thể tích chọn lại sau khi tự đối chiếu):
+              </div>
+              <div class="rubric-list">${checklistHtml}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="essay-part">
+            <div class="question-top">
+              <div class="question-badges">
+                <strong style="font-family: var(--font-headline);">${escapeHTML(e.label)}</strong>
+                <span class="${getLevelChipClass(e.level)}">${e.level}</span>
+              </div>
+              <span class="chip chip-neutral">${formatVN(scoreVal)} / ${formatVN(e.maxPoints)} đ</span>
+            </div>
+            <label class="field-label" for="textarea-${e.id}" style="font-weight: 500; font-size: var(--body-size);">${escapeHTML(e.prompt)}</label>
+            <textarea class="field-textarea" id="textarea-${e.id}" placeholder="${escapeHTML(e.placeholder)}" oninput="handleEssayInput('${e.id}', this.value)">${escapeHTML(textVal)}</textarea>
+            <div class="essay-actions">
+              <span class="inline-msg" id="essay-msg-${e.id}"></span>
+              <button type="button" class="btn-primary" onclick="checkEssayAnswer('${e.id}')">
+                ${isChecked ? `Cập nhật kiểm tra &amp; Đáp án` : `Kiểm tra &amp; Xem đáp án chi tiết`}
+              </button>
+            </div>
+            ${rubricFeedbackHtml}
+          </div>
+        `;
+      }
+
+      const q1Score = Number((calcEssayScore(`p3_q1a`) + calcEssayScore(`p3_q1b`)).toFixed(2));
+      const q2Score = calcEssayScore(`p3_q2`);
+
+      container.innerHTML = `
+        <article class="question-card ${q1Hidden}" id="card-p3_q1">
+          <div class="question-top">
+            <div class="question-badges">
+              <span class="question-num">Câu 1</span>
+              <span class="chip chip-secondary">Vận dụng</span>
+              <span class="chip chip-neutral">Chủ đề 4 · Bài 13: Cơ sở dữ liệu quan hệ</span>
+            </div>
+            <span class="chip">${formatVN(q1Score)} / 2,00 điểm</span>
+          </div>
+          <p class="question-prompt">
+            Cho cơ sở dữ liệu quản lí hàng hóa của một siêu thị mini gồm 2 bảng với dữ liệu minh họa sau:
+          </p>
+          ${tablesHtml}
+          ${buildEssayBlock(q1a)}
+          ${buildEssayBlock(q1b)}
+        </article>
+
+        <article class="question-card ${q2Hidden}" id="card-p3_q2">
+          <div class="question-top">
+            <div class="question-badges">
+              <span class="question-num">Câu 2</span>
+              <span class="chip">Nhận biết</span>
+              <span class="chip chip-neutral">Chủ đề 4 · Bài 11: Phân loại CSDL</span>
+            </div>
+            <span class="chip">${formatVN(q2Score)} / 1,00 điểm</span>
+          </div>
+          ${buildEssayBlock(q2)}
+        </article>
+      `;
+    }
+
+    function renderSummaryDashboard() {
+      const s = computeAllScores();
+      const elTotal = document.getElementById(`summary-total-score`);
+      const elRank = document.getElementById(`summary-rank-chip`);
+      const elAcc = document.getElementById(`summary-accuracy-text`);
+
+      if (elTotal) elTotal.textContent = formatVN(s.totalScore);
+      if (elAcc) elAcc.textContent = `Tỷ lệ đúng tổng hợp: ${s.accuracyPct}%`;
+
+      if (elRank) {
+        let rankLabel = `Cần ôn tập thêm`;
+        let rankClass = `chip chip-error`;
+        if (s.totalScore >= 9.0) { rankLabel = `Xếp loại: Xuất sắc`; rankClass = `chip chip-positive`; }
+        else if (s.totalScore >= 8.0) { rankLabel = `Xếp loại: Giỏi`; rankClass = `chip chip-positive`; }
+        else if (s.totalScore >= 6.5) { rankLabel = `Xếp loại: Khá`; rankClass = `chip`; }
+        else if (s.totalScore >= 5.0) { rankLabel = `Xếp loại: Trung bình`; rankClass = `chip chip-warning`; }
+        elRank.innerHTML = `<span class="${rankClass}">${rankLabel}</span>`;
+      }
+
+      const elSchool = document.getElementById(`sum-school`);
+      const elName = document.getElementById(`sum-name`);
+      const elClass = document.getElementById(`sum-class`);
+      const elComp = document.getElementById(`sum-completion`);
+
+      if (elSchool) elSchool.textContent = appState.student.school.trim() || `Chưa nhập`;
+      if (elName) elName.textContent = appState.student.name.trim() || `Chưa nhập`;
+      if (elClass) elClass.textContent = appState.student.className.trim() || `Chưa nhập`;
+      if (elComp) elComp.textContent = `${s.completedQuestions} / 18 câu`;
+
+      const p1Label = document.getElementById(`bar-p1-label`);
+      const p1Fill = document.getElementById(`bar-p1-fill`);
+      const p2Label = document.getElementById(`bar-p2-label`);
+      const p2Fill = document.getElementById(`bar-p2-fill`);
+      const p3Label = document.getElementById(`bar-p3-label`);
+      const p3Fill = document.getElementById(`bar-p3-fill`);
+
+      if (p1Label) p1Label.textContent = `${formatVN(s.p1Score)} / 3,00 đ`;
+      if (p1Fill) p1Fill.style.width = `${Math.round((s.p1Score / 3.0) * 100)}%`;
+      if (p2Label) p2Label.textContent = `${formatVN(s.p2Score)} / 4,00 đ`;
+      if (p2Fill) p2Fill.style.width = `${Math.round((s.p2Score / 4.0) * 100)}%`;
+      if (p3Label) p3Label.textContent = `${formatVN(s.p3Score)} / 3,00 đ`;
+      if (p3Fill) p3Fill.style.width = `${Math.round((s.p3Score / 3.0) * 100)}%`;
+
+      const nbLabel = document.getElementById(`bar-nb-label`);
+      const nbFill = document.getElementById(`bar-nb-fill`);
+      const thLabel = document.getElementById(`bar-th-label`);
+      const thFill = document.getElementById(`bar-th-fill`);
+      const vdLabel = document.getElementById(`bar-vd-label`);
+      const vdFill = document.getElementById(`bar-vd-fill`);
+
+      const nb = s.levelStats[`Nhận biết`];
+      const th = s.levelStats[`Thông hiểu`];
+      const vd = s.levelStats[`Vận dụng`];
+
+      if (nbLabel) nbLabel.textContent = `${nb.correct} / ${nb.total} đúng`;
+      if (nbFill) nbFill.style.width = `${nb.total ? Math.round((nb.correct / nb.total) * 100) : 0}%`;
+      if (thLabel) thLabel.textContent = `${th.correct} / ${th.total} đúng`;
+      if (thFill) thFill.style.width = `${th.total ? Math.round((th.correct / th.total) * 100) : 0}%`;
+      if (vdLabel) vdLabel.textContent = `${vd.correct} / ${vd.total} đúng`;
+      if (vdFill) vdFill.style.width = `${vd.total ? Math.round((vd.correct / vd.total) * 100) : 0}%`;
+
+      const tbody = document.getElementById(`summary-table-body`);
+      if (!tbody) return;
+
+      const rows = [];
+
+      PART1_QUESTIONS.forEach(q => {
+        const chosen = appState.p1Answers[q.id];
+        let statusChip = `<span class="chip chip-neutral">Chưa làm</span>`;
+        let pts = 0;
+        if (chosen) {
+          if (chosen === q.correct) {
+            statusChip = `<span class="chip chip-positive">Đúng</span>`;
+            pts = 0.25;
+          } else {
+            statusChip = `<span class="chip chip-error">Sai</span>`;
+          }
+        }
+        rows.push(`
+          <tr>
+            <td><strong>P1 · Câu ${q.num}</strong></td>
+            <td>${escapeHTML(q.topic)}</td>
+            <td>${q.level}</td>
+            <td class="mono">${chosen ? chosen : `—`}</td>
+            <td class="mono"><strong>${q.correct}</strong></td>
+            <td>${statusChip}</td>
+            <td class="num-col mono">${formatVN(pts)} / 0,25</td>
+          </tr>
+        `);
+      });
+
+      PART2_QUESTIONS.forEach(q => {
+        const res = calcPart2QuestionScore(q.id);
+        const ans = appState.p2Answers[q.id] || {};
+        const userStr = q.items.map(it => {
+          const v = ans[it.key];
+          return `${it.key}:${v === true ? 'Đ' : (v === false ? 'S' : '—')}`;
+        }).join(` `);
+        const keyStr = q.items.map(it => `${it.key}:${it.correct ? 'Đ' : 'S'}`).join(` `);
+
+        let statusChip = `<span class="chip chip-neutral">Chưa làm</span>`;
+        if (res.answeredCount > 0) {
+          if (res.correctCount === 4) statusChip = `<span class="chip chip-positive">Đúng 4/4 ý</span>`;
+          else if (res.correctCount > 0) statusChip = `<span class="chip chip-warning">Đúng ${res.correctCount}/4 ý</span>`;
+          else statusChip = `<span class="chip chip-error">0/4 ý</span>`;
+        }
+        rows.push(`
+          <tr>
+            <td><strong>P2 · Câu ${q.num}</strong></td>
+            <td>${escapeHTML(q.topic)}</td>
+            <td>${q.level}</td>
+            <td class="mono">${userStr}</td>
+            <td class="mono"><strong>${keyStr}</strong></td>
+            <td>${statusChip}</td>
+            <td class="num-col mono">${formatVN(res.points)} / 1,00</td>
+          </tr>
+        `);
+      });
+
+      PART3_ESSAYS.forEach(e => {
+        const checked = Boolean(appState.p3Checked[e.id]);
+        const textLen = (appState.p3Texts[e.id] || ``).trim().length;
+        const pts = calcEssayScore(e.id);
+        let statusChip = `<span class="chip chip-neutral">Chưa kiểm tra</span>`;
+        if (checked) {
+          if (pts >= e.maxPoints) statusChip = `<span class="chip chip-positive">Đạt tối đa</span>`;
+          else if (pts > 0) statusChip = `<span class="chip chip-warning">Đạt một phần</span>`;
+          else statusChip = `<span class="chip chip-error">Chưa đạt ý</span>`;
+        }
+        rows.push(`
+          <tr>
+            <td><strong>P3 · ${escapeHTML(e.label.split(' ')[0] + ' ' + e.label.split(' ')[1])}</strong></td>
+            <td>${escapeHTML(e.topic)}</td>
+            <td>${e.level}</td>
+            <td>${textLen > 0 ? `Đã nhập (${textLen} kí tự)` : `Chưa nhập`}</td>
+            <td>Theo ba-rem chuẩn</td>
+            <td>${statusChip}</td>
+            <td class="num-col mono">${formatVN(pts)} / ${formatVN(e.maxPoints)}</td>
+          </tr>
+        `);
+      });
+
+      tbody.innerHTML = rows.join(``);
+    }
+
+    async function persistState() {
+      const ind = document.getElementById(`save-status-indicator`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            student: appState.student,
+            p1Answers: appState.p1Answers,
+            p2Answers: appState.p2Answers,
+            p3Texts: appState.p3Texts,
+            p3Checked: appState.p3Checked,
+            p3Rubric: appState.p3Rubric,
+            summaryVisible: appState.summaryVisible
+          });
+        } catch (err) {
+          if (ind) ind.textContent = `Đã lưu tạm trên phiên làm việc`;
+        }
+      }
+    }
+
+    function handleStudentInfoChange() {
+      const elSchool = document.getElementById(`student-school`);
+      const elName = document.getElementById(`student-name`);
+      const elClass = document.getElementById(`student-class`);
+      appState.student.school = elSchool ? elSchool.value : ``;
+      appState.student.name = elName ? elName.value : ``;
+      appState.student.className = elClass ? elClass.value : ``;
+      if (appState.summaryVisible) renderSummaryDashboard();
+      persistState();
+    }
+
+    function selectPart1Option(qId, optKey) {
+      appState.p1Answers[qId] = optKey;
+      renderPart1();
+      updateKPIs();
+      persistState();
+    }
+
+    function selectPart2Option(qId, itemKey, val) {
+      if (!appState.p2Answers[qId]) appState.p2Answers[qId] = {};
+      appState.p2Answers[qId][itemKey] = val;
+      renderPart2();
+      updateKPIs();
+      persistState();
+    }
+
+    function handleEssayInput(essayId, val) {
+      appState.p3Texts[essayId] = val;
+      const msg = document.getElementById(`essay-msg-${essayId}`);
+      if (msg) msg.textContent = ``;
+      persistState();
+    }
+
+    function checkEssayAnswer(essayId) {
+      const essay = PART3_ESSAYS.find(e => e.id === essayId);
+      if (!essay) return;
+      const rawText = (appState.p3Texts[essayId] || ``).trim();
+      const lower = rawText.toLowerCase();
+
+      if (!appState.p3Rubric[essayId]) appState.p3Rubric[essayId] = {};
+      if (!appState.p3Checked[essayId] && rawText.length > 0) {
+        essay.rubric.forEach(r => {
+          const matched = r.keywords.some(kw => lower.includes(kw));
+          appState.p3Rubric[essayId][r.id] = matched;
+        });
+      } else if (rawText.length === 0) {
+        essay.rubric.forEach(r => {
+          appState.p3Rubric[essayId][r.id] = false;
+        });
+      }
+
+      appState.p3Checked[essayId] = true;
+      renderPart3();
+      updateKPIs();
+      persistState();
+    }
+
+    function toggleRubricItem(essayId, rubricId, isChecked) {
+      if (!appState.p3Rubric[essayId]) appState.p3Rubric[essayId] = {};
+      appState.p3Rubric[essayId][rubricId] = Boolean(isChecked);
+      renderPart3();
+      updateKPIs();
+      persistState();
+    }
+
+    function setDifficultyFilter(level) {
+      appState.currentFilter = level;
+      const btnIds = {
+        'all': `filter-all`,
+        'Nhận biết': `filter-nb`,
+        'Thông hiểu': `filter-th`,
+        'Vận dụng': `filter-vd`
+      };
+      Object.keys(btnIds).forEach(k => {
+        const el = document.getElementById(btnIds[k]);
+        if (el) {
+          if (k === level) el.classList.add(`active`);
+          else el.classList.remove(`active`);
+        }
+      });
+      renderPart1();
+      renderPart2();
+      renderPart3();
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function openSummaryReport() {
+      appState.summaryVisible = true;
+      const sec = document.getElementById(`summary-section`);
+      if (sec) sec.classList.remove(`is-hidden`);
+
+      const s = computeAllScores();
+      const warnEl = document.getElementById(`cta-warning-msg`);
+      if (warnEl) {
+        if (s.completedQuestions < 18) {
+          warnEl.textContent = `Bạn đã hoàn thành ${s.completedQuestions}/18 câu. Có thể tiếp tục làm bổ sung bất kì lúc nào!`;
+        } else {
+          warnEl.textContent = ``;
+        }
+      }
+
+      renderSummaryDashboard();
+      persistState();
+      if (sec) sec.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Bấm lần nữa để xóa bài`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.textContent = `Làm lại bài`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.textContent = `Làm lại bài`;
+
+      appState.p1Answers = {};
+      appState.p2Answers = {};
+      appState.p3Texts = {};
+      appState.p3Checked = {};
+      appState.p3Rubric = {};
+      appState.summaryVisible = false;
+
+      const sec = document.getElementById(`summary-section`);
+      if (sec) sec.classList.add(`is-hidden`);
+      const warnEl = document.getElementById(`cta-warning-msg`);
+      if (warnEl) warnEl.textContent = ``;
+
+      renderPart1();
+      renderPart2();
+      renderPart3();
+      updateKPIs();
+      persistState();
+    }
+
+    function exportSummaryReport() {
+      const s = computeAllScores();
+      const lines = [
+        `PHIẾU KẾT QUẢ ÔN TẬP TIN HỌC 11 — HỌC KÌ I (2026–2027)`,
+        `============================================================`,
+        `Trường: ${appState.student.school.trim() || 'Chưa nhập'}`,
+        `Họ và tên: ${appState.student.name.trim() || 'Chưa nhập'}`,
+        `Lớp: ${appState.student.className.trim() || 'Chưa nhập'}`,
+        `------------------------------------------------------------`,
+        `TỔNG ĐIỂM: ${formatVN(s.totalScore)} / 10,00 điểm`,
+        `Tỷ lệ đúng tổng hợp: ${s.accuracyPct}%`,
+        `- Phần I (Trắc nghiệm nhiều lựa chọn): ${formatVN(s.p1Score)} / 3,00 đ (${s.p1Correct}/12 câu đúng)`,
+        `- Phần II (Trắc nghiệm Đúng/Sai): ${formatVN(s.p2Score)} / 4,00 đ (${s.p2CorrectItems}/16 ý đúng)`,
+        `- Phần III (Tự luận): ${formatVN(s.p3Score)} / 3,00 đ`,
+        `------------------------------------------------------------`,
+        `CHI TIẾT PHẦN I:`
+      ];
+
+      PART1_QUESTIONS.forEach(q => {
+        const c = appState.p1Answers[q.id] || `Chưa chọn`;
+        lines.push(`Câu ${q.num}: Chọn [${c}] | Đáp án [${q.correct}] -> ${c === q.correct ? 'Đúng (+0,25đ)' : 'Sai (0,00đ)'}`);
+      });
+
+      lines.push(`------------------------------------------------------------`);
+      lines.push(`CHI TIẾT PHẦN II:`);
+      PART2_QUESTIONS.forEach(q => {
+        const res = calcPart2QuestionScore(q.id);
+        const ans = appState.p2Answers[q.id] || {};
+        const detail = q.items.map(it => {
+          const u = ans[it.key] === true ? `Đ` : (ans[it.key] === false ? `S` : `-`);
+          const k = it.correct ? `Đ` : `S`;
+          return `${it.key}) ${u}/${k}`;
+        }).join(` | `);
+        lines.push(`Câu ${q.num}: ${detail} -> Đúng ${res.correctCount}/4 ý (+${formatVN(res.points)}đ)`);
+      });
+
+      lines.push(`------------------------------------------------------------`);
+      lines.push(`CHI TIẾT PHẦN III:`);
+      PART3_ESSAYS.forEach(e => {
+        const pts = calcEssayScore(e.id);
+        lines.push(`${e.label}: ${formatVN(pts)} / ${formatVN(e.maxPoints)}đ`);
+        lines.push(`Bài làm: ${(appState.p3Texts[e.id] || 'Chưa nhập').replace(/\n/g, ' ')}`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ket_qua_tin_hoc_11_hk1.txt`
+        });
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.student) {
+        appState.student.school = saved.student.school || ``;
+        appState.student.name = saved.student.name || ``;
+        appState.student.className = saved.student.className || ``;
+      }
+      if (saved.p1Answers) appState.p1Answers = saved.p1Answers;
+      if (saved.p2Answers) appState.p2Answers = saved.p2Answers;
+      if (saved.p3Texts) appState.p3Texts = saved.p3Texts;
+      if (saved.p3Checked) appState.p3Checked = saved.p3Checked;
+      if (saved.p3Rubric) appState.p3Rubric = saved.p3Rubric;
+      if (typeof saved.summaryVisible === `boolean`) appState.summaryVisible = saved.summaryVisible;
+
+      const elSchool = document.getElementById(`student-school`);
+      const elName = document.getElementById(`student-name`);
+      const elClass = document.getElementById(`student-class`);
+      if (elSchool) elSchool.value = appState.student.school;
+      if (elName) elName.value = appState.student.name;
+      if (elClass) elClass.value = appState.student.className;
+
+      if (appState.summaryVisible) {
+        const sec = document.getElementById(`summary-section`);
+        if (sec) sec.classList.remove(`is-hidden`);
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (err) {
+          // Graceful fallback on initial empty load
+        }
+      }
+
+      renderPart1();
+      renderPart2();
+      renderPart3();
+      updateKPIs();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script src="config.js"></script>
+<script src="send-result.js"></script>
+<script>
+function sendCurrentResult() { const s=computeAllScores(); window.sendResultToTeacher(11,appState.student,[s.p1Score,s.p2Score,s.p3Score],{tracNghiem:appState.p1Answers,dungSai:appState.p2Answers,tuLuan:appState.p3Texts,tieuChi:appState.p3Rubric}); }
+</script>
+</body>
+</html>
